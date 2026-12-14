@@ -4,6 +4,11 @@
 
 ### New Features
 
+- `progressor`, `progression`, `progression_handler`, and
+  `progress_aggregator` objects now have attribute
+  `package = "progressr"` set on their `class` attribute, following the
+  same convention as S4 classes (`methods::packageSlot(class(x))`).
+
 - Add
   [`handler_terminal_title()`](https://progressr.futureverse.org/reference/handler_terminal_title.md),
   which reports progress in the title of the terminal window or tab,
