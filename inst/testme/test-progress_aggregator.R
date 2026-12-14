@@ -5,6 +5,10 @@ message("progress_aggregator() ...")
 with_progress({
   progress <- progressor(steps = 1 + 3 + 10 + 1)
   relay_progress <- progress_aggregator(progress)
+  stopifnot(
+    inherits(relay_progress, "progress_aggregator"),
+    identical(attr(class(relay_progress), "package", exact = TRUE), "progressr")
+  )
   progress()
   relay_progress(slow_sum_p(1:3))
   relay_progress(slow_sum_p(1:10))
@@ -46,6 +50,10 @@ with_progress({
   x <- 1:10
   progress <- progressor(3*length(x))
   relay_progress <- progress_aggregator(progress)
+  stopifnot(
+    inherits(relay_progress, "progress_aggregator"),
+    identical(attr(class(relay_progress), "package", exact = TRUE), "progressr")
+  )
   relay_progress({
     a <- slow_sum_p(x)
     b <- slow_prod(x)

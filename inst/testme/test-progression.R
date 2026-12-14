@@ -4,7 +4,10 @@ message("progression() ...")
 
 p <- progression()
 print(p)
-stopifnot(inherits(p, "progression"))
+stopifnot(
+  inherits(p, "progression"),
+  identical(attr(class(p), "package", exact = TRUE), "progressr")
+)
 
 message("- conditionMessage() with a function 'message' ...")
 p2 <- progression(message = function(c) "Dynamically generated message")

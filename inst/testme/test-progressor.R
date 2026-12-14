@@ -6,8 +6,18 @@ message("- basic")
 local({
   p <- progressor(3L)
   print(p)
+  stopifnot(
+    inherits(p, "progressor"),
+    identical(attr(class(p), "package", exact = TRUE), "progressr")
+  )
   p()
   p("A message")
+
+  p0 <- progressor(3L, enable = FALSE)
+  stopifnot(
+    inherits(p0, "progressor"),
+    identical(attr(class(p0), "package", exact = TRUE), "progressr")
+  )
 })
 
 message("- default message")

@@ -2,6 +2,11 @@
 
 ## New Features
 
+ * `progressor`, `progression`, `progression_handler`, and
+   `progress_aggregator` objects now have attribute
+   `package = "progressr"` set on their `class` attribute, following
+   the same convention as S4 classes (`methods::packageSlot(class(x))`).
+
  * Add `handler_terminal_title()`, which reports progress in the title
    of the terminal window or tab, e.g. `[ 42%] 21/50 | ETA 00:12 |
    message`, with a spinner.
@@ -15,6 +20,7 @@
    but also during package load. When called from within a 'knitr',
    'rmarkdown', or 'quarto' document, the error message suggests
    enabling global progress handling before rendering the document.
+
 
 # Version 1.1.0 [2026-10-18]
 

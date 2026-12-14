@@ -18,6 +18,10 @@ my_handler <- function(symbol = "*", file = stderr(), target = "terminal", ...) 
 
 h1 <- my_handler()
 print(h1)
+stopifnot(
+  inherits(h1, "progression_handler"),
+  identical(attr(class(h1), "package", exact = TRUE), "progressr")
+)
 
 h2 <- my_handler(enable = FALSE)
 print(h2)

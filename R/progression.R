@@ -80,7 +80,7 @@ progression <- function(message = character(0L), amount = 1.0, step = NULL, time
       call = call,
       calls = calls
     ),
-    class = c(class, "progression", "immediateCondition", "condition")
+    class = structure(c(class, "progression", "immediateCondition", "condition"), package = "progressr")
   )
 }
 

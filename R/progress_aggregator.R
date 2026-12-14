@@ -53,7 +53,7 @@ progress_aggregator <- function(progress) {
   fcn <- function(...) {
     with_progress(..., handlers = handler)
   }
-  class(fcn) <- c("progress_aggregator", class(fcn))
+  class(fcn) <- structure(c("progress_aggregator", class(fcn)), package = "progressr")
 
   fcn
 }
