@@ -2,19 +2,23 @@
 
 ## New Features
 
+ * Add argument `reset` to `handlers()`. Use `handlers(reset = TRUE)`
+   to reset the progression handlers to what they were when the
+   **progressr** package was loaded.
+
  * Add `handler_spacer()`, which prints horizontal spacer lines with a
    timestamp and elapsed time in the terminal whenever progression
    starts, finishes, is interrupted, or pauses for at least `after`
    seconds between updates.
 
+ * Add `handler_terminal_title()`, which reports progress in the title
+   of the terminal window or tab, e.g. `[ 42%] 21/50 | ETA 00:12 |
+   message`, with a spinner.
+
  * `progressor`, `progression`, `progression_handler`, and
    `progress_aggregator` objects now have attribute
    `package = "progressr"` set on their `class` attribute, following
    the same convention as S4 classes (`methods::packageSlot(class(x))`).
-
- * Add `handler_terminal_title()`, which reports progress in the title
-   of the terminal window or tab, e.g. `[ 42%] 21/50 | ETA 00:12 |
-   message`, with a spinner.
 
 ## Bug Fixes
 

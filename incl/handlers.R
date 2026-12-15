@@ -15,3 +15,5 @@ if (getRversion() >= "4.0.0") {
   handlers(global = FALSE)
 }
 
+## Reset the handlers to what they were when 'progressr' was loaded
+handlers(reset = TRUE)

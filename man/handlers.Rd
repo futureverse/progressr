@@ -9,7 +9,8 @@ handlers(
   append = FALSE,
   on_missing = c("error", "warning", "ignore"),
   default = handler_txtprogressbar,
-  global = NULL
+  global = NULL,
+  reset = FALSE
 )
 }
 \arguments{
@@ -34,6 +35,11 @@ For example, it cannot be done via \code{\link[base:tryCatch]{base::tryCatch()}}
 from within a package's \code{.onLoad()} or \code{.onAttach()} function.
 Trying to do so results in an error.}
 
+\item{reset}{If TRUE, the progression handlers are reset to what they
+were when the \pkg{progressr} package was loaded, e.g. as set by
+option \option{progressr.handlers} being set before the package was
+loaded. If none were set, the default handler is used.}
+
 \item{\ldots}{One or more progression handlers, specified as functions,
 handler names (character strings), or a mix of such. Strings may hold
 comma-separated handler names.}
@@ -46,6 +52,8 @@ If \code{global} is specified, then TRUE is returned if the global progression
 handler is enabled, otherwise FALSE.
 If both handlers and \code{global} are specified, then the previous list of
 progression handlers is returned.
+If \code{reset = TRUE}, then the previous list of progression handlers is
+returned.
 }
 \description{
 Control How Progress is Reported
@@ -123,4 +131,6 @@ if (getRversion() >= "4.0.0") {
   handlers(global = FALSE)
 }
 
+## Reset the handlers to what they were when 'progressr' was loaded
+handlers(reset = TRUE)
 }

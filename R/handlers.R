@@ -25,6 +25,11 @@
 #' from within a package's `.onLoad()` or `.onAttach()` function.
 #' Trying to do so results in an error.
 #'
+#' @param reset If TRUE, the progression handlers are reset to what they
+#' were when the \pkg{progressr} package was loaded, e.g. as set by
+#' option \option{progressr.handlers} being set before the package was
+#' loaded. If none were set, the default handler is used.
+#'
 #' @return (invisibly) the previous list of progression handlers set.
 #' If no arguments are specified, then the current set of progression
 #' handlers is returned.
@@ -32,6 +37,8 @@
 #' handler is enabled, otherwise FALSE.
 #' If both handlers and `global` are specified, then the previous list of
 #' progression handlers is returned.
+#' If `reset = TRUE`, then the previous list of progression handlers is
+#' returned.
 #'
 #' @details
 #' This function provides a convenient alternative for getting and setting
@@ -89,14 +96,38 @@
 #' @example incl/handlers.R
 #'
 #' @export
-handlers <- function(..., append = FALSE, on_missing = c("error", "warning", "ignore"), default = handler_txtprogressbar, global = NULL) {
+handlers <- function(..., append = FALSE, on_missing = c("error", "warning", "ignore"), default = handler_txtprogressbar, global = NULL, reset = FALSE) {
   stop_if_not(
     is.logical(append) && length(append) == 1L && !is.na(append),
-    is.null(global) || (is.logical(global) && length(global) == 1L)
+    is.null(global) || (is.logical(global) && length(global) == 1L),
+    is.logical(reset), length(reset) == 1L, !is.na(reset)
   )
   on_missing <- match.arg(on_missing)
   args <- list(...)
   nargs <- length(args)
+
+  ## Reset to the handlers set when the package was loaded?
+  if (reset) {
+    if (nargs > 0L) {
+      stop("Argument 'reset' must not be combined with progression handlers specified via '...'")
+    }
+    if (append) {
+      stop("Argument 'reset' must not be combined with 'append = TRUE'")
+    }
+    old_handlers <- options(progressr.handlers = .package[["handlers"]][[1L]])[[1]]
+    if (is.null(old_handlers)) old_handlers <- list()
+
+    ## Only touch the global progression handler if explicitly requested
+    if (!is.null(global) && !is.na(global)) {
+      if (isTRUE(global)) {
+        handlers(on_missing = on_missing)
+        register_global_progression_handler(action = "add")
+      } else {
+        register_global_progression_handler(action = "remove")
+      }
+    }
+    return(invisible(old_handlers))
+  }
 
   if (nargs == 0L) {
     ## Get the current set of progression handlers?

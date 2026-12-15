@@ -1,3 +1,5 @@
+.package <- new.env(parent = emptyenv())
+
 .onLoad <- function(libname, pkgname) {
   debug <- isTRUE(as.logical(Sys.getenv("R_PROGRESSR_DEBUG", "FALSE")))
   if (debug) options(progressr.debug = TRUE)
@@ -5,6 +7,9 @@
 
   ## Set package options based on environment variables
   update_package_options(debug = debug)
+
+  ## Record the progression handlers set when the package is loaded
+  .package[["handlers"]] <- list(getOption("progressr.handlers"))
 
   ## Record the process ID (PID) when the package is loaded
   is_fork_child()

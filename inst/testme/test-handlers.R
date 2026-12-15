@@ -2,7 +2,8 @@ library(progressr)
 
 message("handlers() ...")
 
-hs <- handlers()
+## The handlers set when the package was loaded
+hs_initial <- hs <- handlers()
 print(hs)
 
 for (kk in seq_along(hs)) {
@@ -25,6 +26,54 @@ for (kk in seq_along(hs)) {
 
 hs <- handlers("handler_txtprogressbar")
 print(hs)
+
+message("handlers(reset = TRUE) ...")
+
+## Set something else, and then reset
+old <- handlers("cli")
+stopifnot(identical(unname(handlers()), list(handler_cli)))
+res <- handlers(reset = TRUE)
+stopifnot(is.list(res), length(res) == 1L, identical(unname(res)[[1]], handler_cli))
+stopifnot(identical(handlers(), hs_initial))
+
+## An already reset state is not an error, and it is idempotent
+res <- handlers(reset = TRUE)
+stopifnot(identical(handlers(), hs_initial))
+
+## Resets also an empty set of handlers
+handlers(list())
+stopifnot(length(handlers()) == 0L)
+handlers(reset = TRUE)
+stopifnot(identical(handlers(), hs_initial))
+
+## Cannot be combined with handlers or 'append'
+res <- tryCatch(handlers("cli", reset = TRUE), error = identity)
+stopifnot(inherits(res, "error"))
+res <- tryCatch(handlers(append = TRUE, reset = TRUE), error = identity)
+stopifnot(inherits(res, "error"))
+stopifnot(identical(handlers(), hs_initial))
+
+## Invalid values
+for (value in list(NA, NULL, "yes", c(TRUE, FALSE))) {
+  res <- tryCatch(handlers(reset = value), error = identity)
+  stopifnot(inherits(res, "error"))
+}
+
+## Does not touch the global progression handler
+if (getRversion() >= "4.0.0") {
+  old_global <- handlers(global = NA)
+  on.exit(handlers(global = old_global), add = TRUE)
+
+  handlers("txtprogressbar", global = TRUE)
+  handlers(reset = TRUE)
+  stopifnot(handlers(global = NA) == TRUE)
+  stopifnot(identical(handlers(), hs_initial))
+
+  handlers(reset = TRUE, global = FALSE)
+  stopifnot(handlers(global = NA) == FALSE)
+}
+
+message("handlers(reset = TRUE) ... DONE")
 
 message("handlers() - exceptions ...")
 
