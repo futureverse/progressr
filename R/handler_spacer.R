@@ -43,12 +43,12 @@
 #'
 #' @section Appearance:
 #' 
-#' An example of how this progress handler renders:
+#' An example of how this progress handler renders with `-` as the symbol.
 #'
 #' ```text
-#' ━━━━━━━━━━ 2026-12-14 20:53:11 ━━━━━━━━━━
-#' ━━━━━━━ 2026-12-14 20:53:14 (+3.0s) ━━━━━━━
-#' ━━━━━━━ 2026-12-14 20:53:16 (+2.0s) ━━━━━━━
+#' ---------- 2026-12-14 20:53:11 ----------
+#' ------- 2026-12-14 20:53:14 (+3.0s) -------
+#' ------- 2026-12-14 20:53:16 (+2.0s) -------
 #' ```
 #'
 #' @references

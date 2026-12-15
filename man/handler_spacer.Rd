@@ -68,11 +68,11 @@ alongside other console output.
 \section{Appearance}{
 
 
-An example of how this progress handler renders:
+An example of how this progress handler renders with \code{-} as the symbol.
 
-\if{html}{\out{<div class="sourceCode text">}}\preformatted{━━━━━━━━━━ 2026-12-14 20:53:11 ━━━━━━━━━━
-━━━━━━━ 2026-12-14 20:53:14 (+3.0s) ━━━━━━━
-━━━━━━━ 2026-12-14 20:53:16 (+2.0s) ━━━━━━━
+\if{html}{\out{<div class="sourceCode text">}}\preformatted{---------- 2026-12-14 20:53:11 ----------
+------- 2026-12-14 20:53:14 (+3.0s) -------
+------- 2026-12-14 20:53:16 (+2.0s) -------
 }\if{html}{\out{</div>}}
 }
 
