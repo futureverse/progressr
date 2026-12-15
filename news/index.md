@@ -4,6 +4,12 @@
 
 ### New Features
 
+- Add
+  [`handler_spacer()`](https://progressr.futureverse.org/reference/handler_spacer.md),
+  which prints horizontal spacer lines with a timestamp and elapsed time
+  in the terminal whenever progression starts, finishes, is interrupted,
+  or pauses for at least `after` seconds between updates.
+
 - `progressor`, `progression`, `progression_handler`, and
   `progress_aggregator` objects now have attribute
   `package = "progressr"` set on their `class` attribute, following the
@@ -15,6 +21,11 @@
   e.g. `[ 42%] 21/50 | ETA 00:12 | message`, with a spinner.
 
 ### Bug Fixes
+
+- Progression handlers with `interval > 0` could wait too long between
+  updates when zero-amount (“I’m alive”) progress updates were signaled
+  in between. Similarly, `enable_after` could be delayed when the first
+  step was reached before `enable_after` seconds had passed.
 
 - `handlers(global = TRUE)` and `handlers(global = FALSE)` now gives an
   informative error message when not supported. For example, it cannot

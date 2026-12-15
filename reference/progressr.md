@@ -62,6 +62,9 @@ In the terminal:
 - [handler_progress](https://progressr.futureverse.org/reference/handler_progress.md)
   (requires the progress package)
 
+- [handler_spacer](https://progressr.futureverse.org/reference/handler_spacer.md)
+  (built-in)
+
 - [handler_terminal_title](https://progressr.futureverse.org/reference/handler_terminal_title.md)
   (built-in; in the terminal title)
 
