@@ -2,6 +2,11 @@
 
 ## New Features
 
+ * Add `handler_spacer()`, which prints horizontal spacer lines with a
+   timestamp and elapsed time in the terminal whenever progression
+   starts, finishes, is interrupted, or pauses for at least `after`
+   seconds between updates.
+
  * `progressor`, `progression`, `progression_handler`, and
    `progress_aggregator` objects now have attribute
    `package = "progressr"` set on their `class` attribute, following
