@@ -13,6 +13,12 @@
 
 ## Bug Fixes
 
+ * Progression handlers with `interval > 0` could wait too long
+   between updates when zero-amount ("I'm alive") progress updates
+   were signaled in between. Similarly, `enable_after` could be
+   delayed when the first step was reached before `enable_after`
+   seconds had passed.
+
  * `handlers(global = TRUE)` and `handlers(global = FALSE)` now gives
    an informative error message when not supported. For example, it
    cannot be set within `tryCatch()` or `withCallingHandlers()`, which
