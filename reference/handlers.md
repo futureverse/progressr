@@ -10,7 +10,8 @@ handlers(
   append = FALSE,
   on_missing = c("error", "warning", "ignore"),
   default = handler_txtprogressbar,
-  global = NULL
+  global = NULL,
+  reset = FALSE
 )
 ```
 
@@ -46,6 +47,13 @@ handlers(
   or from within a package's `.onLoad()` or `.onAttach()` function.
   Trying to do so results in an error.
 
+- reset:
+
+  If TRUE, the progression handlers are reset to what they were when the
+  progressr package was loaded, e.g. as set by option progressr.handlers
+  being set before the package was loaded. If none were set, the default
+  handler is used.
+
 - ...:
 
   One or more progression handlers, specified as functions, handler
@@ -59,7 +67,8 @@ arguments are specified, then the current set of progression handlers is
 returned. If `global` is specified, then TRUE is returned if the global
 progression handler is enabled, otherwise FALSE. If both handlers and
 `global` are specified, then the previous list of progression handlers
-is returned.
+is returned. If `reset = TRUE`, then the previous list of progression
+handlers is returned.
 
 ## Details
 

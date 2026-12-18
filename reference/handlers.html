@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">progressr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9007</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9010</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,7 +91,8 @@
 <span>  append <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  on_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"error"</span>, <span class="st">"warning"</span>, <span class="st">"ignore"</span><span class="op">)</span>,</span>
 <span>  default <span class="op">=</span> <span class="va">handler_txtprogressbar</span>,</span>
-<span>  global <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  global <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  reset <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -128,6 +129,13 @@ from within a package's <code>.onLoad()</code> or <code>.onAttach()</code> funct
 Trying to do so results in an error.</p></dd>
 
 
+<dt id="arg-reset">reset<a class="anchor" aria-label="anchor" href="#arg-reset"></a></dt>
+<dd><p>If TRUE, the progression handlers are reset to what they
+were when the <span class="pkg">progressr</span> package was loaded, e.g. as set by
+option <span class="option">progressr.handlers</span> being set before the package was
+loaded. If none were set, the default handler is used.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>One or more progression handlers, specified as functions,
 handler names (character strings), or a mix of such. Strings may hold
@@ -142,7 +150,9 @@ handlers is returned.
 If <code>global</code> is specified, then TRUE is returned if the global progression
 handler is enabled, otherwise FALSE.
 If both handlers and <code>global</code> are specified, then the previous list of
-progression handlers is returned.</p>
+progression handlers is returned.
+If <code>reset = TRUE</code>, then the previous list of progression handlers is
+returned.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -210,7 +220,7 @@ the following to your <code class="file">~/.Rprofile</code> startup file:</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9008.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9009.</p>
 </div>
 
     </footer></div>

@@ -92,7 +92,7 @@ alongside other console output.
 
 ## Appearance
 
-An example of how this progress handler renders:
+An example of how this progress handler renders with `-` as the symbol.
 
 ## References
 

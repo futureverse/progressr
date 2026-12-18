@@ -4,23 +4,37 @@
 
 ### New Features
 
+- Add argument `reset` to
+  [`handlers()`](https://progressr.futureverse.org/reference/handlers.md).
+  Use `handlers(reset = TRUE)` to reset the progression handlers to what
+  they were when the **progressr** package was loaded.
+
 - Add
   [`handler_spacer()`](https://progressr.futureverse.org/reference/handler_spacer.md),
   which prints horizontal spacer lines with a timestamp and elapsed time
   in the terminal whenever progression starts, finishes, is interrupted,
   or pauses for at least `after` seconds between updates.
 
-- `progressor`, `progression`, `progression_handler`, and
-  `progress_aggregator` objects now have attribute
-  `package = "progressr"` set on their `class` attribute, following the
-  same convention as S4 classes (`methods::packageSlot(class(x))`).
-
 - Add
   [`handler_terminal_title()`](https://progressr.futureverse.org/reference/handler_terminal_title.md),
   which reports progress in the title of the terminal window or tab,
   e.g. `[ 42%] 21/50 | ETA 00:12 | message`, with a spinner.
 
+- `progressor`, `progression`, `progression_handler`, and
+  `progress_aggregator` objects now have attribute
+  `package = "progressr"` set on their `class` attribute, following the
+  same convention as S4 classes (`methods::packageSlot(class(x))`).
+
 ### Bug Fixes
+
+- [`progress_aggregator()`](https://progressr.futureverse.org/reference/progress_aggregator.md)
+  did not relay the `amount` and `message` of the progressions it
+  collected, so zero-amount (“I’m alive”) updates, e.g. from
+  [`slow_sum()`](https://progressr.futureverse.org/reference/slow_sum_p.md),
+  were counted as one step each. This made the progress bar fill up too
+  early. Thanks to Moritz Lell for the fix.
+  ([\#126](https://github.com/futureverse/progressr/issues/126),
+  [\#127](https://github.com/futureverse/progressr/issues/127))
 
 - Progression handlers with `interval > 0` could wait too long between
   updates when zero-amount (“I’m alive”) progress updates were signaled
