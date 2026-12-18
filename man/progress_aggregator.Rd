@@ -21,7 +21,7 @@ library(progressr)
 message("progress_aggregator() ...")
 
 with_progress({
-  progress <- progressor(steps = 4L)
+  progress <- progressor(steps = 1 + 3 + 10 + 1)
   relay_progress <- progress_aggregator(progress)
   progress()
   relay_progress(slow_sum_p(1:3))

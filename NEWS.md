@@ -22,6 +22,12 @@
 
 ## Bug Fixes
 
+ * `progress_aggregator()` did not relay the `amount` and `message` of
+   the progressions it collected, so zero-amount ("I'm alive")
+   updates, e.g. from `slow_sum()`, were counted as one step each.
+   This made the progress bar fill up too early. Thanks to Moritz Lell
+   for the fix. (#126, #127)
+
  * Progression handlers with `interval > 0` could wait too long
    between updates when zero-amount ("I'm alive") progress updates
    were signaled in between. Similarly, `enable_after` could be
