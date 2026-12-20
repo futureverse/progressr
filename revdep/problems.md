@@ -51,8 +51,8 @@ Run `revdepcheck::revdep_details(, "AlpsNMR")` for more info
      +     range_without_peaks = range_without_peaks, # To estimate
      + )
      Error: BiocParallel errors
-       3 remote errors, element index: 1, 2, 3
-       0 unevaluated and other errors
+       2 remote errors, element index: 1, 3
+       1 unevaluated and other errors
        first remote error:
      Error: object ‘html_session’ is not exported by 'namespace:rvest'
      Execution halted
@@ -66,8 +66,8 @@ Run `revdepcheck::revdep_details(, "AlpsNMR")` for more info
        ── Error ('test-peak_detection.R:8:5'): nmr_detect_peaks & nmr_align_find_ref & nmr_align & nmr_integrate_peak_position works ──
        <bplist_error/bperror/error/condition>
        Error: BiocParallel errors
-         3 remote errors, element index: 1, 2, 3
-         0 unevaluated and other errors
+         2 remote errors, element index: 1, 3
+         1 unevaluated and other errors
          first remote error:
        Error: object 'html_session' is not exported by 'namespace:rvest'
        
@@ -132,46 +132,6 @@ Run `revdepcheck::revdep_details(, "baskexact")` for more info
      ```
      Namespace in Imports field not imported from: ‘ggplot2’
        All declared Imports should be used.
-     ```
-
-# calmr (0.8.1)
-
-* GitHub: <https://github.com/victor-navarro/calmr>
-* Email: <mailto:navarrov@cardiff.ac.uk>
-* GitHub mirror: <https://github.com/cran/calmr>
-
-Run `revdepcheck::revdep_details(, "calmr")` for more info
-
-## Newly broken
-
-*   checking tests ...
-     ```
-     ...
-       
-       > 
-       > test_check("calmr")
-       Saving _problems/test-calmr_verbosity-7.R
-       Caught simpleError. Canceling all iterations ...
-       Ignoring unknown labels:
-       * fill : "Stimulus"
-       Ignoring unknown labels:
-       * fill : "Target"
-       Ignoring unknown labels:
-       * fill : "Target"
-       Ignoring unknown labels:
-       * fill : "Stimulus"
-       Ignoring unknown labels:
-       * fill : "Stimulus"
-       [ FAIL 1 | WARN 4 | SKIP 0 | PASS 317 ]
-       
-       ══ Failed tests ════════════════════════════════════════════════════════════════
-       ── Failure ('test-calmr_verbosity.R:7:3'): calmr_verbosity can be turned off ───
-       Expected `calmr_verbosity(FALSE)` to throw a error.
-       
-       [ FAIL 1 | WARN 4 | SKIP 0 | PASS 317 ]
-       Error:
-       ! Test failures.
-       Execution halted
      ```
 
 # CrcBiomeScreen (1.2.0)
@@ -242,96 +202,6 @@ Run `revdepcheck::revdep_details(, "GSEAlens")` for more info
        Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
      Output for data("preprocessed_dds_se", package = "GSEAlens"):
        Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
-     ```
-
-# ISAnalytics (1.24.0)
-
-* GitHub: <https://github.com/calabrialab/ISAnalytics>
-* Email: <mailto:gazzo.francesco@hsr.it>
-
-Run `revdepcheck::revdep_details(, "ISAnalytics")` for more info
-
-## In both
-
-*   checking examples ... ERROR
-     ```
-     Running examples in ‘ISAnalytics-Ex.R’ failed
-     The error most likely occurred in:
-     
-     > ### Name: compute_near_integrations
-     > ### Title: Scans input matrix to find and merge near integration sites.
-     > ### Aliases: compute_near_integrations
-     > 
-     > ### ** Examples
-     > 
-     > data("integration_matrices", package = "ISAnalytics")
-     > rec <- compute_near_integrations(
-     +     x = integration_matrices, map_as_file = FALSE
-     + )
-     Error in checkNumberOfLocalWorkers(workers) : 
-       Attempting to set up 4 localhost parallel workers with only 1 CPU cores available for this R process (per ‘fallback’), which could result in a 400% load. The hard limit is set to 300%. Overusing the CPUs has negative impact on the current R process, but also on all other processes of yours and others running on the same machine. See help("parallelly.maxWorkers.localhost", package = "parallelly") for further explanations and how to override the hard limit that triggered this error
-     Calls: compute_near_integrations ... do.call -> <Anonymous> -> checkNumberOfLocalWorkers
-     Execution halted
-     ```
-
-*   checking tests ...
-     ```
-     ...
-        13.         ├─base::do.call(makeClusterPSOCK, args = args, quote = TRUE)
-        14.         └─parallelly (local) `<fn>`(base::quote(4L), rscript_libs = base::quote(`<chr>`))
-        15.           └─parallelly:::checkNumberOfLocalWorkers(workers)
-       ── Error ('test-utility-functions.R:778:5'): .execute_map_job does not stop on error ──
-       Error in `checkNumberOfLocalWorkers(workers)`: Attempting to set up 4 localhost parallel workers with only 1 CPU cores available for this R process (per 'fallback'), which could result in a 400% load. The hard limit is set to 300%. Overusing the CPUs has negative impact on the current R process, but also on all other processes of yours and others running on the same machine. See help("parallelly.maxWorkers.localhost", package = "parallelly") for further explanations and how to override the hard limit that triggered this error
-       Backtrace:
-            ▆
-         1. ├─ISAnalytics:::.execute_map_job(...) at test-utility-functions.R:778:5
-         2. │ └─future::plan(future::multisession, workers = max_workers) at ISAnalytics/R/internal-functions.R:924:9
-         3. │   └─future (local) plan_set(...)
-         4. │     └─future:::plan_init(stack[[1]], debug = debug)
-         5. │       └─future:::makeFutureBackend(evaluator, debug = debug)
-         6. │         └─base::do.call(factory, args = args, envir = envir)
-         7. └─future (local) `<fn>`(workers = 4L)
-         8.   └─future::ClusterFutureBackend(...)
-         9.     └─clusterRegistry$startCluster(...)
-        10.       └─future (local) makeCluster(workers, ...)
-        11.         ├─base::do.call(makeClusterPSOCK, args = args, quote = TRUE)
-        12.         └─parallelly (local) `<fn>`(base::quote(4L), rscript_libs = base::quote(`<chr>`))
-        13.           └─parallelly:::checkNumberOfLocalWorkers(workers)
-       
-       [ FAIL 6 | WARN 12 | SKIP 0 | PASS 853 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-*   checking re-building of vignette outputs ... ERROR
-     ```
-     ...
-       2. │ └─ISAnalytics:::.import_stats_iss(...) at ISAnalytics/R/import-functions.R:594:5
-       3. │   └─ISAnalytics:::.execute_map_job(...) at ISAnalytics/R/internal-functions.R:2005:5
-       4. │     └─future::plan(future::multisession, workers = max_workers) at ISAnalytics/R/internal-functions.R:924:9
-       5. │       └─future (local) plan_set(...)
-       6. │         └─future:::plan_init(stack[[1]], debug = debug)
-       7. │           └─future:::makeFutureBackend(evaluator, debug = debug)
-       8. │             └─base::do.call(factory, args = args, envir = envir)
-       9. └─future (local) `<fn>`(workers = 4L)
-      10.   └─future::ClusterFutureBackend(...)
-      11.     └─clusterRegistry$startCluster(...)
-      12.       └─future (local) makeCluster(workers, ...)
-      13.         ├─base::do.call(makeClusterPSOCK, args = args, quote = TRUE)
-      14.         └─parallelly (local) `<fn>`(base::quote(4L), rscript_libs = base::quote(`<chr>`))
-      15.           └─parallelly:::checkNumberOfLocalWorkers(workers)
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     
-     Error: processing vignette 'workflow_start.Rmd' failed with diagnostics:
-     Attempting to set up 4 localhost parallel workers with only 1 CPU cores available for this R process (per 'fallback'), which could result in a 400% load. The hard limit is set to 300%. Overusing the CPUs has negative impact on the current R process, but also on all other processes of yours and others running on the same machine. See help("parallelly.maxWorkers.localhost", package = "parallelly") for further explanations and how to override the hard limit that triggered this error
-     --- failed re-building ‘workflow_start.Rmd’
-     
-     SUMMARY: processing the following file failed:
-       ‘workflow_start.Rmd’
-     
-     Error: Vignette re-building failed.
-     Execution halted
      ```
 
 # pavo (2.10.0)
