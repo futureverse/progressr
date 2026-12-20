@@ -91,5 +91,5 @@ fi
 ## Sequential
 if [[ ${#pkgs_seq[@]} -gt 0 ]]; then
   revdep/run.R --add "${pkgs_seq[@]}"
-  NSLOTS=1 revdep/run.R
+  R_REVDEPCHECK_NUM_WORKERS=24 NSLOTS=1 revdep/run.R
 fi
