@@ -61,7 +61,7 @@ progressor <- local({
 
   void_progressor <- function(...) NULL
   environment(void_progressor)$enable <- FALSE
-  class(void_progressor) <- c("progressor", class(void_progressor))
+  class(void_progressor) <- structure(c("progressor", class(void_progressor)), package = "progressr")
 
   function(steps = length(along), along = NULL, offset = 0L, scale = 1L, transform = function(steps) scale * steps + offset, message = character(0L), label = NA_character_, trace = FALSE, initiate = TRUE, finalize = FALSE, auto_finish = TRUE, on_exit = !identical(envir, globalenv()), enable = getOption("progressr.enable", TRUE), envir = parent.frame()) {
     stop_if_not(is.logical(enable), length(enable) == 1L, !is.na(enable))
@@ -105,6 +105,9 @@ progressor <- local({
         type = type,
         message = message,
         ...,
+        ## If adding values here that do not come from the parameters of this
+        ## inner function, remove them in call_progressor_with_progression()
+        ## as well
         progressor_uuid = progressor_uuid,
         progression_index = progression_index,
         owner_session_uuid = owner_session_uuid,
@@ -118,7 +121,7 @@ progressor <- local({
       invisible(cond)
     } ## fcn()
     formals(fcn)$message <- message
-    class(fcn) <- c("progressor", class(fcn))
+    class(fcn) <- structure(c("progressor", class(fcn)), package = "progressr")
 
     ## WORKAROUND: Use teeny, custom environment for the progressor function.
     ## The default would otherwise be to inherit the parent frame, which

@@ -1,3 +1,52 @@
+# Version 1.2.0 [2026-12-20]
+
+## New Features
+
+ * Add argument `reset` to `handlers()`. Use `handlers(reset = TRUE)`
+   to reset the progression handlers to what they were when the
+   **progressr** package was loaded.
+
+ * Add `handler_spacer()`, which prints horizontal spacer lines with a
+   timestamp and elapsed time in the terminal whenever progression
+   starts, finishes, is interrupted, or pauses for at least `after`
+   seconds between updates.
+
+ * Add `handler_terminal_title()`, which reports progress in the title
+   of the terminal window or tab, e.g. `[ 42%] 21/50 | ETA 00:12 |
+   message`, with a spinner.
+
+ * `progressor`, `progression`, `progression_handler`, and
+   `progress_aggregator` objects now have attribute
+   `package = "progressr"` set on their `class` attribute, following
+   the same convention as S4 classes (`methods::packageSlot(class(x))`).
+
+ * `handlers(global = FALSE)` is a no-op when there is no global
+   progression handler to remove. Previously, it failed when called
+   with condition handlers active on the call stack.
+   
+## Bug Fixes
+
+ * `progress_aggregator()` did not relay the `amount` and `message` of
+   the progressions it collected, so zero-amount ("I'm alive")
+   updates, e.g. from `slow_sum()`, were counted as one step each.
+   This made the progress bar fill up too early. Thanks to Moritz Lell
+   for the fix.
+
+ * Progression handlers with `interval > 0` could wait too long
+   between updates when zero-amount ("I'm alive") progress updates
+   were signaled in between. Similarly, `enable_after` could be
+   delayed when the first step was reached before `enable_after`
+   seconds had passed.
+
+ * `handlers(global = TRUE)` and `handlers(global = FALSE)` now gives
+   an informative error message when not supported. For example, it
+   cannot be set within `tryCatch()` or `withCallingHandlers()`, which
+   happens automatically in Rmarkdown, knitr, and Quarto documents,
+   but also during package load. When called from within a 'knitr',
+   'rmarkdown', or 'quarto' document, the error message suggests
+   enabling global progress handling before rendering the document.
+
+
 # Version 1.1.0 [2026-10-18]
 
 ## Significant Changes

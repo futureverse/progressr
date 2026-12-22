@@ -142,9 +142,14 @@
 #' @aliases progressr.clear
 #' @aliases progressr.debug
 #' @aliases progressr.demo.delay
-#' @aliases progressr.demo.stdout progressr.demo.message progressr.demo.sticky progressr.demo.progress
-#' @aliases progressr.delay_stdout progressr.delay_conditions
-#' @aliases progressr.enable progressr.enable_after
+#' @aliases progressr.demo.stdout
+#' @aliases progressr.demo.message
+#' @aliases progressr.demo.sticky
+#' @aliases progressr.demo.progress
+#' @aliases progressr.delay_stdout
+#' @aliases progressr.delay_conditions
+#' @aliases progressr.enable
+#' @aliases progressr.enable_after
 #' @aliases progressr.interrupts
 #' @aliases progressr.interval
 #' @aliases progressr.intrusiveness

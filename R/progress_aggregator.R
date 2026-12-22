@@ -31,7 +31,7 @@ progress_aggregator <- function(progress) {
     } else if (type == "reset") {
     } else if (type == "shutdown") {
     } else if (type == "update") {
-      progress(child = p)
+      call_progressor_with_progression(progress, p)
     } else {
       ## Was this meant to be a 'control_progression' condition?
       if (type %in% c("reset", "shutdown", "hide", "unhide", "interrupt")) {
@@ -53,7 +53,30 @@ progress_aggregator <- function(progress) {
   fcn <- function(...) {
     with_progress(..., handlers = handler)
   }
-  class(fcn) <- c("progress_aggregator", class(fcn))
+  class(fcn) <- structure(c("progress_aggregator", class(fcn)), package = "progressr")
 
   fcn
+}
+
+#' Rewrite a progression condition and emit using another progressor
+#'
+#' The progression condition `prog_cond` is disassembled, the properties that
+#' are set by the original progressor are removed, and the progression is
+#' re-created using the progressor `progr`.
+#'
+#' @param progr A [progressor] function.
+#'
+#' @param prog_cond A `progression` condition.
+#'
+#' @noRd
+call_progressor_with_progression <- function(progr, prog_cond) {
+  arg_list <- unclass(prog_cond)
+  ## Remove the properties that are set by the progressor function itself,
+  ## cf. the function returned by progressor()
+  arg_list$owner_session_uuid <- NULL
+  arg_list$progressor_uuid    <- NULL
+  arg_list$progression_index  <- NULL
+  arg_list$call               <- NULL
+  arg_list$calls              <- NULL
+  do.call(progr, arg_list)
 }

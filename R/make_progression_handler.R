@@ -134,6 +134,8 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
   step <- NULL
   message <- NULL
   auto_finish <- TRUE
+  t_init <- NULL
+  last_update_time <- NULL
   timestamps <- NULL
   milestones <- NULL
   prev_milestone <- NULL
@@ -161,8 +163,8 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
   reporter_args <- function(progression) {
     .validate_internal_state("reporter_args() ... begin")
     
-    if (!enabled && !is.null(timestamps)) {
-      dt <- difftime(Sys.time(), timestamps[1L], units = "secs")
+    if (!enabled && !is.null(t_init)) {
+      dt <- difftime(Sys.time(), t_init, units = "secs")
       enabled <<- (dt >= enable_after)
     }
 
@@ -201,6 +203,8 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
     step <<- NULL
     message <<- NULL
     auto_finish <<- TRUE
+    t_init <<- NULL
+    last_update_time <<- NULL
     timestamps <<- NULL
     milestones <<- NULL
     prev_milestone <<- NULL
@@ -391,7 +395,8 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
     stop_if_not(step >= 0L)
     msg <- conditionMessage(p)
     if (length(msg) > 0) message <<- msg
-    if (step > 0) timestamps[step] <<- Sys.time()
+    now <- Sys.time()
+    if (step > 0 && p[["amount"]] > 0) timestamps[step] <<- now
     if (debug) mstr(list(finished = finished, step = step, milestones = milestones, prev_milestone = prev_milestone, interval = interval))
     .validate_internal_state("type=update")
 
@@ -400,15 +405,18 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
     if ((length(milestones) > 0L && step >= milestones[1]) ||
         p[["amount"]] == 0) {
       skip <- FALSE
-      if (interval > 0 && step > 0) {
-        dt <- difftime(timestamps[step], timestamps[max(prev_milestone, 1L)], units = "secs")
+      if (interval > 0 && !is.null(last_update_time)) {
+        dt <- difftime(now, last_update_time, units = "secs")
         skip <- (dt < interval)
-        if (debug) mstr(list(dt = dt, timestamps[step], timestamps[prev_milestone], skip = skip))
+        if (debug) mstr(list(dt = dt, now = now, last_update_time = last_update_time, skip = skip))
       }
       if (!skip) {
         if (debug) mstr(list(milestones = milestones))
         update_reporter(p)
-        if (p[["amount"]] > 0) prev_milestone <<- step
+        if (p[["amount"]] > 0) {
+          prev_milestone <<- step
+          last_update_time <<- now
+        }
       }
       if (p[["amount"]] > 0) {
         milestones <<- milestones[milestones > step]
@@ -512,8 +520,10 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
 
         ## Timestamps for when steps where reached
         ## Note that they will remain NA for "skipped" steps
+        t_init <<- Sys.time()
+        last_update_time <<- t_init
         timestamps <<- rep(as.POSIXct(NA), times = max_steps)
-        timestamps[1] <<- Sys.time()
+        timestamps[1] <<- t_init
         
         step <<- 0L
         message <<- character(0L)
@@ -545,9 +555,12 @@ make_progression_handler <- function(name, reporter = list(), handler = NULL, en
     } ## handler()
   }
 
-  class(handler) <- c(sprintf("%s_progression_handler", name),
-                      "progression_handler", "calling_handler",
-                      class(handler))
+  class(handler) <- structure(
+    c(sprintf("%s_progression_handler", name),
+      "progression_handler", "calling_handler",
+      class(handler)),
+    package = "progressr"
+  )
       
   handler
 }

@@ -19,7 +19,7 @@ Run `revdepcheck::revdep_details(, "adestr")` for more info
          ‘plot.R’ ‘print.R’ ‘reference_implementation.R’
      ```
 
-# AlpsNMR (4.14.0)
+# AlpsNMR (4.16.0)
 
 * GitHub: <https://github.com/sipss/AlpsNMR>
 * Email: <mailto:sergioller@gmail.com>
@@ -28,19 +28,79 @@ Run `revdepcheck::revdep_details(, "AlpsNMR")` for more info
 
 ## In both
 
+*   checking examples ... ERROR
+     ```
+     ...
+     > plot(dataset_1D, chemshift_range = range_without_peaks)
+     > baselineThresh <- nmr_baseline_threshold(dataset_1D, range_without_peaks = range_without_peaks)
+     > # Plot to check the baseline estimations
+     > nmr_baseline_threshold_plot(
+     +     dataset_1D,
+     +     baselineThresh,
+     +     NMRExperiment = "all",
+     +     chemshift_range = range_without_peaks
+     + )
+     > 
+     > # 1.Peak detection in the dataset.
+     > peak_data <- nmr_detect_peaks(
+     +     dataset_1D,
+     +     nDivRange_ppm = 0.1, # Size of detection segments
+     +     scales = seq(1, 16, 2),
+     +     baselineThresh = NULL, # Minimum peak intensity
+     +     SNR.Th = 4, # Signal to noise ratio
+     +     range_without_peaks = range_without_peaks, # To estimate
+     + )
+     Error: BiocParallel errors
+       2 remote errors, element index: 1, 3
+       1 unevaluated and other errors
+       first remote error:
+     Error: object ‘html_session’ is not exported by 'namespace:rvest'
+     Execution halted
+     ```
+
+*   checking tests ...
+     ```
+     ...
+       
+       ══ Failed tests ════════════════════════════════════════════════════════════════
+       ── Error ('test-peak_detection.R:8:5'): nmr_detect_peaks & nmr_align_find_ref & nmr_align & nmr_integrate_peak_position works ──
+       <bplist_error/bperror/error/condition>
+       Error: BiocParallel errors
+         2 remote errors, element index: 1, 3
+         1 unevaluated and other errors
+         first remote error:
+       Error: object 'html_session' is not exported by 'namespace:rvest'
+       
+       Backtrace:
+           ▆
+        1. └─AlpsNMR::nmr_detect_peaks(...) at test-peak_detection.R:8:5
+        2.   ├─BiocParallel::bpmapply(...) at AlpsNMR/R/nmr_detect_peaks_align.R:179:5
+        3.   └─BiocParallel::bpmapply(...)
+        4.     ├─BiocParallel::bpmapply(...)
+        5.     └─BiocParallel::bpmapply(...)
+        6.       ├─BiocParallel::bplapply(...)
+        7.       └─BiocParallel::bplapply(...)
+        8.         └─BiocParallel:::.bpinit(...)
+       
+       [ FAIL 1 | WARN 1 | SKIP 1 | PASS 86 ]
+       Error:
+       ! Test failures.
+       Execution halted
+     ```
+
 *   checking re-building of vignette outputs ... WARNING
      ```
-     Error(s) in re-building vignettes:
-       ...
-     --- re-building ‘Vig01-introduction-to-alpsnmr.Rmd’ using rmarkdown
-     Warning: LaTeX Warning: You have requested package `/scratch/hb/revdep/progressr/library/AlpsNMR/BiocStyle/resources/tex/Bioconductor',
-     Warning:                but the package provides `Bioconductor'.
-     --- finished re-building ‘Vig01-introduction-to-alpsnmr.Rmd’
+     ...
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      
-     --- re-building ‘Vig01b-introduction-to-alpsnmr-old-api.Rmd’ using rmarkdown
-     Warning: LaTeX Warning: You have requested package `/scratch/hb/revdep/progressr/library/AlpsNMR/BiocStyle/resources/tex/Bioconductor',
-     Warning:                but the package provides `Bioconductor'.
-     --- finished re-building ‘Vig01b-introduction-to-alpsnmr-old-api.Rmd’
+     Error: processing vignette 'Vig01b-introduction-to-alpsnmr-old-api.Rmd' failed with diagnostics:
+     BiocParallel errors
+       2 remote errors, element index: 1, 3
+       1 unevaluated and other errors
+       first remote error:
+     Error: object ‘html_session’ is not exported by 'namespace:rvest'
+     
+     --- failed re-building ‘Vig01b-introduction-to-alpsnmr-old-api.Rmd’
      
      --- re-building ‘Vig02-handling-metadata-and-annotations.Rmd’ using rmarkdown
      ! LaTeX Error: No counter 'none' defined.
@@ -49,7 +109,9 @@ Run `revdepcheck::revdep_details(, "AlpsNMR")` for more info
      LaTeX failed to compile /scratch/hb/revdep/progressr/checks/AlpsNMR/new/AlpsNMR.Rcheck/vign_test/AlpsNMR/vignettes/Vig02-handling-metadata-and-annotations.tex. See https://yihui.org/tinytex/r/#debugging for debugging tips. See Vig02-handling-metadata-and-annotations.log for more info.
      --- failed re-building ‘Vig02-handling-metadata-and-annotations.Rmd’
      
-     SUMMARY: processing the following file failed:
+     SUMMARY: processing the following files failed:
+       ‘Vig01-introduction-to-alpsnmr.Rmd’
+       ‘Vig01b-introduction-to-alpsnmr-old-api.Rmd’
        ‘Vig02-handling-metadata-and-annotations.Rmd’
      
      Error: Vignette re-building failed.
@@ -72,46 +134,7 @@ Run `revdepcheck::revdep_details(, "baskexact")` for more info
        All declared Imports should be used.
      ```
 
-# beer (1.15.1)
-
-* GitHub: <https://github.com/athchen/beer>
-* Email: <mailto:achen70@jhu.edu>
-
-Run `revdepcheck::revdep_details(, "beer")` for more info
-
-## In both
-
-*   checking tests ...
-     ```
-     ...
-       calcNormFactors has been renamed to normLibSizes
-       
-       calcNormFactors has been renamed to normLibSizes
-       
-       calcNormFactors has been renamed to normLibSizes
-       
-       calcNormFactors has been renamed to normLibSizes
-       
-       
-       -- Summarizing results ---------------------------------------------------------
-       [ FAIL 1 | WARN 0 | SKIP 4 | PASS 68 ]
-       
-       ══ Skipped tests (4) ═══════════════════════════════════════════════════════════
-       • On CRAN (4): 'test-edgeR.R:44:1', 'test-guessInits.R:3:1',
-         'test-plotHelpers.R:3:1', 'test-plotHelpers.R:44:1'
-       
-       ══ Failed tests ════════════════════════════════════════════════════════════════
-       ── Failure ('test-getAB.R:6:5'): Valid beta parameter estimates are derived from PhIPData objects ──
-       Expected `getAB(sim_data, "edgeR")` to run silently.
-       Actual noise: messages.
-       
-       [ FAIL 1 | WARN 0 | SKIP 4 | PASS 68 ]
-       Error:
-       ! Test failures.
-       Execution halted
-     ```
-
-# CrcBiomeScreen (1.0.0)
+# CrcBiomeScreen (1.2.0)
 
 * GitHub: <https://github.com/omicsForestry/CrcBiomeScreen>
 * Email: <mailto:ngzh5554@leeds.ac.uk>
@@ -120,10 +143,15 @@ Run `revdepcheck::revdep_details(, "CrcBiomeScreen")` for more info
 
 ## In both
 
-*   checking for non-standard things in the check directory ... NOTE
+*   checking package subdirectories ... NOTE
      ```
-     Found the following files/directories:
-       ‘roc.curve.rf.RF_TSS_toydata_Validation.pdf’
+     Problems with news in ‘NEWS.md’:
+       Cannot extract version info from the following section titles:
+         Overview
+         New Features
+         Documentation and Testing
+         Technical and Compliance Updates
+         Future Plans
      ```
 
 # crumble (0.1.2)
@@ -159,43 +187,21 @@ Run `revdepcheck::revdep_details(, "cSEM")` for more info
        All declared Imports should be used.
      ```
 
-# ISAnalytics (1.22.0)
+# GSEAlens (1.0.0)
 
-* GitHub: <https://github.com/calabrialab/ISAnalytics>
-* Email: <mailto:gazzo.francesco@hsr.it>
+* GitHub: <https://github.com/DDL095/GSEAlens>
+* Email: <mailto:sealgod@qq.com>
 
-Run `revdepcheck::revdep_details(, "ISAnalytics")` for more info
+Run `revdepcheck::revdep_details(, "GSEAlens")` for more info
 
 ## In both
 
-*   checking re-building of vignette outputs ... ERROR
+*   checking contents of ‘data’ directory ... WARNING
      ```
-     ...
-       5. │   │   └─vctrs::obj_check_list(x, call = error_call)
-       6. │   └─ISAnalytics:::.execute_map_job(...) at ISAnalytics/R/internal-functions.R:5952:5
-       7. │     └─future::plan(future::multisession, workers = max_workers) at ISAnalytics/R/internal-functions.R:924:9
-       8. │       └─future (local) plan_set(...)
-       9. │         └─future:::plan_init(stack[[1]], debug = debug)
-      10. │           └─future:::makeFutureBackend(evaluator, debug = debug)
-      11. │             └─base::do.call(factory, args = args, envir = envir)
-      12. └─future (local) `<fn>`(workers = 28L)
-      13.   └─future::ClusterFutureBackend(...)
-      14.     └─clusterRegistry$startCluster(...)
-      15.       └─future (local) makeCluster(workers, ...)
-      16.         ├─base::do.call(makeClusterPSOCK, args = args, quote = TRUE)
-      17.         └─parallelly (local) `<fn>`(base::quote(28L), rscript_libs = base::quote(`<chr>`))
-      18.           └─parallelly:::checkNumberOfLocalWorkers(workers)
-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     
-     Error: processing vignette 'workflow_start.Rmd' failed with diagnostics:
-     Attempting to set up 28 localhost parallel workers with only 4 CPU cores available for this R process (per 'SGE'), which could result in a 700% load. The hard limit is set to 300%. Overusing the CPUs has negative impact on the current R process, but also on all other processes of yours and others running on the same machine. See help("parallelly.maxWorkers.localhost", package = "parallelly") for further explanations and how to override the hard limit that triggered this error
-     --- failed re-building ‘workflow_start.Rmd’
-     
-     SUMMARY: processing the following file failed:
-       ‘workflow_start.Rmd’
-     
-     Error: Vignette re-building failed.
-     Execution halted
+     Output for data("preprocessed_dds", package = "GSEAlens"):
+       Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
+     Output for data("preprocessed_dds_se", package = "GSEAlens"):
+       Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
      ```
 
 # pavo (2.10.0)
@@ -248,6 +254,52 @@ Run `revdepcheck::revdep_details(, "PWIR")` for more info
        All declared Imports should be used.
      ```
 
+# Rarr (2.2.2)
+
+* GitHub: <https://github.com/Huber-group-EMBL/Rarr>
+* Email: <mailto:hugo.gruson@embl.de>
+
+Run `revdepcheck::revdep_details(, "Rarr")` for more info
+
+## In both
+
+*   checking for hidden files and directories ... NOTE
+     ```
+     ...
+       inst/extdata/zarr_examples/metadata/consolidated.zarr/c/.zarray
+       inst/extdata/zarr_examples/metadata/consolidated.zarr/c/.zattrs
+       inst/extdata/zarr_examples/metadata/empty_consolidated.zarr/.zmetadata
+       inst/extdata/zarr_examples/metadata/invalid_mixed.zarr/.zarray
+       inst/extdata/zarr_examples/metadata/invalid_mixed.zarr/.zattrs
+       inst/extdata/zarr_examples/metadata/invalid_mixed_consolidated.zarr/.zmetadata
+       inst/extdata/zarr_examples/row-first/float16.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/float32.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/float64.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/int16.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/int32.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/int64.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/int64.zarr/.zattrs
+       inst/extdata/zarr_examples/row-first/int8.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/other.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/string.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/uint32.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/uint64.zarr/.zarray
+       inst/extdata/zarr_examples/row-first/uint8.zarr/.zarray
+       inst/extdata/zarr_examples/scalar/scalar_v2.zarr/.zarray
+       inst/extdata/zarr_examples/structured/common_type.zarr/.zarray
+       inst/extdata/zarr_examples/structured/inconsistent_endian.zarr/.zarray
+       inst/extdata/zarr_examples/structured/unicode.zarr/.zarray
+     These were most likely included in error. See section ‘Package
+     structure’ in the ‘Writing R Extensions’ manual.
+     ```
+
+*   checking files in ‘vignettes’ ... NOTE
+     ```
+     The following directory looks like a leftover from 'knitr':
+       ‘figure’
+     Please remove from your package.
+     ```
+
 # remiod (1.0.2)
 
 * GitHub: <https://github.com/xsswang/remiod>
@@ -267,46 +319,6 @@ Run `revdepcheck::revdep_details(, "remiod")` for more info
        function(x, times)
      See section ‘Registering S3 methods’ in the ‘Writing R Extensions’
      manual.
-     ```
-
-# rtemis (1.2.7)
-
-* GitHub: <https://github.com/rtemis-org/rtemis>
-* Email: <mailto:gennatas@gmail.com>
-* GitHub mirror: <https://github.com/cran/rtemis>
-
-Run `revdepcheck::revdep_details(, "rtemis")` for more info
-
-## In both
-
-*   checking tests ...
-     ```
-     ...
-       
-       2026-10-18 00:16:50 [0m[1;38;2;15;106;102m✓[0m Done in 0.36 seconds.[0m [train]
-       [ FAIL 1 | WARN 4 | SKIP 4 | PASS 356 ]
-       
-       ══ Skipped tests (4) ═══════════════════════════════════════════════════════════
-       • For local testing only; requires CSV file (3): 'test_ClusterConfig.R:19:3',
-         'test_DecomposeConfig.R:19:3', 'test_SuperConfig.R:48:3'
-       • empty test (1):
-       
-       ══ Failed tests ════════════════════════════════════════════════════════════════
-       ── Error ('test_Clustering.R:96:3'): cluster_DBSCAN() succeeds ─────────────────
-       Error: approx must be a single, finite, nonnegative number.
-       Backtrace:
-           ▆
-        1. └─rtemis::cluster(...) at test_Clustering.R:96:3
-        2.   └─rtemis:::cluster_(config = config, x = x, verbosity = verbosity) at rtemis/R/cluster.R:86:3
-        3.     ├─S7::S7_dispatch() at rtemis/R/00_init.R:268:5
-        4.     └─rtemis (local) `method(cluster_, rtemis::DBSCANConfig)`(...)
-        5.       └─dbscan::dbscan(...) at rtemis/R/cluster_DBSCAN.R:22:3
-        6.         └─dbscan:::.validate_nonnegative_scalar(extra$approx %||% 0, "approx")
-       
-       [ FAIL 1 | WARN 4 | SKIP 4 | PASS 356 ]
-       Error:
-       ! Test failures.
-       Execution halted
      ```
 
 # stppSim (1.3.4)

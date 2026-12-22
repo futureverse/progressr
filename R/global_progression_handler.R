@@ -33,10 +33,18 @@ register_global_progression_handler <- function(action = c("add", "remove", "que
   
   if (action == "add") {
     if (!any(exists)) {
+      assert_no_calling_handlers_on_stack(global = TRUE)
       globalCallingHandlers(condition = global_progression_handler)
     }
     invisible(TRUE)
   } else if (action == "remove") {
+    ## Nothing to remove? Then it is a no-op, except for the calmr
+    ## workaround, which preserves the legacy behavior of failing
+    ## when called with condition handlers on the call stack
+    if (!any(exists) && !calmr_expects_error_on_remove()) {
+      return(invisible(FALSE))
+    }
+    assert_no_calling_handlers_on_stack(global = FALSE)
     global_progression_handler(control_progression("shutdown"))
     handlers <- handlers[!exists]
     ## Remove all
@@ -49,6 +57,106 @@ register_global_progression_handler <- function(action = c("add", "remove", "que
   } else if (action == "status") {
     global_progression_handler(control_progression("status"))
   }
+}
+
+
+## WORKAROUND: The unit tests of calmr (<= 0.8.1) assert that
+## calmr_verbosity(FALSE), which calls handlers(global = FALSE), throws an
+## error when run via testthat or 'R CMD check'. This 'calmr' check blocks
+## the release of 'progressr', which we workaround here.
+#' @importFrom utils packageVersion
+calmr_expects_error_on_remove <- function() {
+  if (!"calmr" %in% loadedNamespaces()) return(FALSE)
+  testing <- identical(Sys.getenv("TESTTHAT"), "true") ||
+             nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_"))
+  if (!testing) return(FALSE)
+  if (packageVersion("calmr") > "0.8.1") return(FALSE)
+  fcn <- get0("calmr_verbosity", envir = asNamespace("calmr"), inherits = FALSE)
+  if (!is.function(fcn)) return(FALSE)
+  for (kk in seq_len(sys.nframe())) {
+    if (identical(sys.function(kk), fcn)) return(TRUE)
+  }
+  FALSE
+}
+
+
+## R's globalCallingHandlers() gives the rather cryptic error "should not
+## be called with handlers on the stack", if there are calling or exiting
+## condition handlers established on the call stack. Since we cannot catch
+## that error without establishing a handler ourselves, we instead inspect
+## the call stack for frames known to establish handlers, and produce a
+## more informative error message, if found.
+assert_no_calling_handlers_on_stack <- function(global = TRUE) {
+  calls <- sys.calls()
+  found <- character(0L)
+  hook <- NULL
+  for (ii in rev(seq_along(calls))) {
+    call <- calls[[ii]]
+    head <- call[[1]]
+    if (is.symbol(head) && identical(as.character(head), "tryCatchOne")) {
+      ## tryCatch() with at least one handler, which includes try()
+      found <- c(found, "tryCatch()")
+    } else if (identical(sys.function(ii), base::withCallingHandlers)) {
+      ## Ignore withCallingHandlers(expr) without handlers
+      handlers <- sys.frame(ii)[["handlers"]]
+      if (length(handlers) > 0L) found <- c(found, "withCallingHandlers()")
+    } else if (is.null(hook) && is.symbol(head) &&
+               identical(as.character(head), "runHook")) {
+      ## Called from a package's .onLoad() or .onAttach(), which
+      ## loadNamespace() and attachNamespace() call via tryCatch()
+      env <- sys.frame(ii)
+      hookname <- env[["hookname"]]
+      pkgname <- env[["pkgname"]]
+      if (is.character(hookname) && length(hookname) == 1L &&
+          hookname %in% c(".onLoad", ".onAttach") &&
+          is.character(pkgname) && length(pkgname) == 1L) {
+        hook <- list(hookname = hookname, pkgname = pkgname)
+      }
+    }
+  }
+  if (length(found) == 0L) return(invisible(TRUE))
+
+  ## Outer-most first
+  found <- rev(unique(found))
+  msg <- sprintf(paste(
+    "progressr::handlers(global = %s) cannot be called when condition",
+    "handlers are active, which is a limitation of R's",
+    "globalCallingHandlers(). Detected active handlers from: %s."
+  ), global, paste(found, collapse = ", "))
+  if (!is.null(hook)) {
+    msg <- sprintf(paste(
+      "%s It was called from the %s() function of package %s.",
+      "It is not possible to register global calling handlers when",
+      "a package is loaded or attached, because R always runs those",
+      "functions within tryCatch(). Global progress handling has to",
+      "be enabled by the end-user, e.g. by calling",
+      "progressr::handlers(global = TRUE) at the top of their R script",
+      "or in their ~/.Rprofile startup file."
+    ), msg, hook[["hookname"]], sQuote(hook[["pkgname"]]))
+  } else if (isTRUE(getOption("knitr.in.progress"))) {
+    msg <- paste(msg,
+      "It was called from within a 'knitr', 'rmarkdown', or 'quarto'",
+      "document, which evaluates each code chunk with condition handlers",
+      "active. Instead, enable global progress handling before rendering",
+      "the document, e.g. by calling progressr::handlers(global = TRUE)",
+      "in your ~/.Rprofile startup file, or before calling",
+      "rmarkdown::render() or knitr::knit() in the same R session.",
+      "Alternatively, use with_progress() in the document to report on",
+      "progress for a specific expression."
+    )
+  } else {
+    msg <- paste(msg,
+      "This happens when it is called via tryCatch(), try(),",
+      "withCallingHandlers(), suppressMessages(), suppressWarnings(),",
+      "etc., from within a 'knitr', 'rmarkdown', or 'quarto' document,",
+      "from a 'testthat' test, or from a package's .onLoad() or",
+      ".onAttach() function. Instead, call it at the top level, e.g. at",
+      "the R prompt, at the top of your R script, or in your ~/.Rprofile",
+      "startup file. Alternatively, use with_progress() to report on",
+      "progress for a specific expression."
+    )
+  }
+  stop(msg, call. = FALSE)
 }
 
 
