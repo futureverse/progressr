@@ -1,6 +1,8 @@
 # Changelog
 
-## Version (development version)
+## Version 1.2.0
+
+CRAN release: 2026-12-21
 
 ### New Features
 
@@ -25,6 +27,10 @@
   `package = "progressr"` set on their `class` attribute, following the
   same convention as S4 classes (`methods::packageSlot(class(x))`).
 
+- `handlers(global = FALSE)` is a no-op when there is no global
+  progression handler to remove. Previously, it failed when called with
+  condition handlers active on the call stack.
+
 ### Bug Fixes
 
 - [`progress_aggregator()`](https://progressr.futureverse.org/reference/progress_aggregator.md)
@@ -33,8 +39,6 @@
   [`slow_sum()`](https://progressr.futureverse.org/reference/slow_sum_p.md),
   were counted as one step each. This made the progress bar fill up too
   early. Thanks to Moritz Lell for the fix.
-  ([\#126](https://github.com/futureverse/progressr/issues/126),
-  [\#127](https://github.com/futureverse/progressr/issues/127))
 
 - Progression handlers with `interval > 0` could wait too long between
   updates when zero-amount (“I’m alive”) progress updates were signaled

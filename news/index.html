@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">progressr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9010</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,17 +80,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="version-120">Version 1.2.0<a class="anchor" aria-label="anchor" href="#version-120"></a></h2><p class="text-muted">CRAN release: 2026-12-21</p>
 <div class="section level3">
-<h3 id="new-features-development-version">New Features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-1-2-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-2-0"></a></h3>
 <ul><li><p>Add argument <code>reset</code> to <code><a href="../reference/handlers.html">handlers()</a></code>. Use <code>handlers(reset = TRUE)</code> to reset the progression handlers to what they were when the <strong>progressr</strong> package was loaded.</p></li>
 <li><p>Add <code><a href="../reference/handler_spacer.html">handler_spacer()</a></code>, which prints horizontal spacer lines with a timestamp and elapsed time in the terminal whenever progression starts, finishes, is interrupted, or pauses for at least <code>after</code> seconds between updates.</p></li>
 <li><p>Add <code><a href="../reference/handler_terminal_title.html">handler_terminal_title()</a></code>, which reports progress in the title of the terminal window or tab, e.g. <code>[ 42%] 21/50 | ETA 00:12 | message</code>, with a spinner.</p></li>
 <li><p><code>progressor</code>, <code>progression</code>, <code>progression_handler</code>, and <code>progress_aggregator</code> objects now have attribute <code>package = "progressr"</code> set on their <code>class</code> attribute, following the same convention as S4 classes (<code>methods::packageSlot(class(x))</code>).</p></li>
+<li><p><code>handlers(global = FALSE)</code> is a no-op when there is no global progression handler to remove. Previously, it failed when called with condition handlers active on the call stack.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p><code><a href="../reference/progress_aggregator.html">progress_aggregator()</a></code> did not relay the <code>amount</code> and <code>message</code> of the progressions it collected, so zero-amount (“I’m alive”) updates, e.g. from <code><a href="../reference/slow_sum_p.html">slow_sum()</a></code>, were counted as one step each. This made the progress bar fill up too early. Thanks to Moritz Lell for the fix. (<a href="https://github.com/futureverse/progressr/issues/126" class="external-link">#126</a>, <a href="https://github.com/futureverse/progressr/issues/127" class="external-link">#127</a>)</p></li>
+<h3 id="bug-fixes-1-2-0">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-2-0"></a></h3>
+<ul><li><p><code><a href="../reference/progress_aggregator.html">progress_aggregator()</a></code> did not relay the <code>amount</code> and <code>message</code> of the progressions it collected, so zero-amount (“I’m alive”) updates, e.g. from <code><a href="../reference/slow_sum_p.html">slow_sum()</a></code>, were counted as one step each. This made the progress bar fill up too early. Thanks to Moritz Lell for the fix.</p></li>
 <li><p>Progression handlers with <code>interval &gt; 0</code> could wait too long between updates when zero-amount (“I’m alive”) progress updates were signaled in between. Similarly, <code>enable_after</code> could be delayed when the first step was reached before <code>enable_after</code> seconds had passed.</p></li>
 <li><p><code>handlers(global = TRUE)</code> and <code>handlers(global = FALSE)</code> now gives an informative error message when not supported. For example, it cannot be set within <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch()</a></code> or <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">withCallingHandlers()</a></code>, which happens automatically in Rmarkdown, knitr, and Quarto documents, but also during package load. When called from within a ‘knitr’, ‘rmarkdown’, or ‘quarto’ document, the error message suggests enabling global progress handling before rendering the document.</p></li>
 </ul></div>

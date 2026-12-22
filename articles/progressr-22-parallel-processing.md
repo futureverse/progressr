@@ -62,8 +62,7 @@ supports common map-reduce and iteration functions like
 [`lapply()`](https://rdrr.io/r/base/lapply.html),
 [`purrr::map()`](https://purrr.tidyverse.org/reference/map.html),
 [`foreach()`](https://rdrr.io/pkg/foreach/man/foreach.html),
-[`bplapply()`](https://rdrr.io/pkg/BiocParallel/man/bplapply.html), and
-[`llply()`](https://rdrr.io/pkg/plyr/man/llply.html).
+`bplapply()`, and [`llply()`](https://rdrr.io/pkg/plyr/man/llply.html).
 
 Traditional parallelization packages such as
 **[future.apply](https://future.apply.futureverse.org)**,
@@ -207,9 +206,7 @@ errors on non-supported backends, I recommend to stop using
 
 ### BiocParallel::bplapply() with futurize()
 
-Here is an example that uses
-[`bplapply()`](https://rdrr.io/pkg/BiocParallel/man/bplapply.html) of
-the
+Here is an example that uses `bplapply()` of the
 **[BiocParallel](https://www.bioconductor.org/packages/BiocParallel/)**
 package and
 [`futurize()`](https://futurize.futureverse.org/reference/futurize.html)
@@ -220,13 +217,13 @@ progression updates:
 [`library`](https://rdrr.io/r/base/library.html)`(`[`progressr`](https://progressr.futureverse.org)`)`\
 [`handlers`](https://progressr.futureverse.org/reference/handlers.md)`(``"progress"``, global ``=`` ``TRUE``)`\
 \
-[`library`](https://rdrr.io/r/base/library.html)`(`[`BiocParallel`](https://github.com/Bioconductor/BiocParallel)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(``BiocParallel``)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`futurize`](https://futurize.futureverse.org)`)`\
 [`plan`](https://future.futureverse.org/reference/plan.html)`(``multisession``, workers ``=`` ``2``)`\
 \
 `my_fcn`` ``<-`` ``function``(``xs``)`` ``{`\
 `  ``p`` ``<-`` `[`progressor`](https://progressr.futureverse.org/reference/progressor.md)`(``along ``=`` ``xs``)`\
-`  `[`bplapply`](https://rdrr.io/pkg/BiocParallel/man/bplapply.html)`(``xs``, ``function``(``x``)`` ``{`\
+`  ``bplapply``(``xs``, ``function``(``x``)`` ``{`\
 `    `[`Sys.sleep`](https://rdrr.io/r/base/Sys.sleep.html)`(``(``10.0``-``x``)``/``2``)`\
 `    `[`p`](https://rstudio.github.io/htmltools/reference/builder.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"x=%g"``, ``x``)``)`\
 `    `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``x``)`\

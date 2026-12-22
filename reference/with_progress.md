@@ -187,7 +187,7 @@ print(slow_sum_p)
 #>     p(amount = 0)
 #>     sum
 #> }
-#> <bytecode: 0x5561968b15c8>
+#> <bytecode: 0x60f1e5418038>
 #> <environment: namespace:progressr>
 
 x <- 1:10
