@@ -1,4 +1,4 @@
-# Version (development version)
+# Version 1.2.0 [2026-12-20]
 
 ## New Features
 
@@ -20,6 +20,10 @@
    `package = "progressr"` set on their `class` attribute, following
    the same convention as S4 classes (`methods::packageSlot(class(x))`).
 
+ * `handlers(global = FALSE)` is a no-op when there is no global
+   progression handler to remove. Previously, it failed when called
+   with condition handlers active on the call stack.
+   
 ## Bug Fixes
 
  * `progress_aggregator()` did not relay the `amount` and `message` of
